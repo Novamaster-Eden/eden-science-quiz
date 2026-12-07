@@ -1,0 +1,38 @@
+{
+  "neutralization": {
+    "image": "./public/qbank_previews/neutralization.png",
+    "label": "Qbank 실제 조판 · 통합과학2 중화 반응",
+    "problem_no": "실전 52번",
+    "source_pdf": "통합과학_생성문항_22.pdf",
+    "source_page": 13,
+    "width": 814,
+    "height": 1030
+  },
+  "bigbang": {
+    "image": "./public/qbank_previews/bigbang.png",
+    "label": "Qbank 실제 조판 · 통합과학1 빅뱅·스펙트럼",
+    "problem_no": "실전 153번",
+    "source_pdf": "통합과학_생성문항_22.pdf",
+    "source_page": 39,
+    "width": 814,
+    "height": 1001
+  },
+  "earth-system": {
+    "image": "./public/qbank_previews/earth-system.png",
+    "label": "Qbank 실제 조판 · 통합과학1 판의 경계",
+    "problem_no": "실전 219번",
+    "source_pdf": "통합과학_생성문항_22.pdf",
+    "source_page": 55,
+    "width": 814,
+    "height": 1099
+  },
+  "mechanics": {
+    "image": "./public/qbank_previews/mechanics.png",
+    "label": "Qbank 실제 조판 · 통합과학1 충격량·F-t",
+    "problem_no": "실전 240번",
+    "source_pdf": "통합과학_생성문항_22.pdf",
+    "source_page": 60,
+    "width": 814,
+    "height": 1146
+  }
+}

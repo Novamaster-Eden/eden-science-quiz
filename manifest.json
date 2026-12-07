@@ -1,0 +1,8 @@
+{
+  "name": "EDEN 60초 과학 함정 진단",
+  "short_name": "EDEN 과학",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120"
+}

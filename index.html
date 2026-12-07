@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EDEN 60초 과학 함정 진단 — 2028 통합과학</title>
+  <meta name="description" content="2028 통합과학 고1 80%가 틀리는 1초 함정 5문제 진단 & 무료 주간테스트" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">EDEN<span>SCIENCE</span></div>
+      <div class="badge" id="unitBadge">2028 통합과학</div>
+    </header>
+
+    <div class="layout">
+      <!-- 왼쪽: 60초 진단 & 리포트 -->
+      <div class="col-main">
+        <!-- 1. 인트로 & 단원 선택 -->
+        <section id="viewIntro" class="card">
+          <p class="eyebrow" id="introSub">로딩 중...</p>
+          <h1 id="introTitle">60초 함정 진단</h1>
+          <p class="hook" id="introHook"></p>
+          <div class="meta-row">
+            <span>⚡ 5문제 · 약 60초</span>
+            <span>🎯 즉시 오개념 처방</span>
+          </div>
+          <button id="btnStart" class="btn primary full">지금 바로 진단 시작하기 →</button>
+          <div class="unit-picker">
+            <p class="picker-label">다른 릴스 단원 바로 풀기</p>
+            <div id="unitTabs" class="unit-tabs"></div>
+          </div>
+        </section>
+
+        <!-- 2. 5문제 터치 퀴즈 -->
+        <section id="viewQuiz" class="card hidden">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="qCounter">1 / 5</span>
+              <span id="qTag" class="pill">CRITICAL</span>
+            </div>
+            <div class="progress-bar"><div id="qProgress" class="progress-fill"></div></div>
+          </div>
+
+          <p class="q-prompt">아래 문장은 <strong>과학적으로 맞을까요, 함정일까요?</strong></p>
+          <blockquote id="qStatement" class="statement"></blockquote>
+
+          <div id="answerBtns" class="ox-grid">
+            <button class="btn ox true" data-ans="true">⭕ 맞다 (O)</button>
+            <button class="btn ox false" data-ans="false">❌ 함정이다 (X)</button>
+          </div>
+
+          <div id="feedbackBox" class="feedback hidden">
+            <div id="fbTitle" class="fb-title"></div>
+            <p id="fbExplain" class="fb-explain"></p>
+            <p id="fbEvidence" class="fb-evidence"></p>
+            <button id="btnNext" class="btn primary full">다음 문제 →</button>
+          </div>
+        </section>
+
+        <!-- 3. 오답 함정 진단 리포트 & 전환 CTA -->
+        <section id="viewResult" class="card hidden">
+          <p class="eyebrow">진단 완료 · 2028 통합과학 함정 리포트</p>
+          <div class="score-hero">
+            <span id="scoreNum" class="score-num">0</span>
+            <span class="score-den">/ 5</span>
+          </div>
+          <p id="scoreMsg" class="hook"></p>
+
+          <div id="missedSection" class="missed-box"></div>
+
+          <div class="cta-box">
+            <h2 id="ctaTitle">2028 변형 10문제 + 주간테스트 PDF 무료 받기</h2>
+            <p class="cta-desc">방금 틀린 함정 유형만 모은 변형 10문제 + 해설지 + 주간테스트를 바로 받아보세요.</p>
+            <form id="leadForm" class="lead-form">
+              <input id="leadContact" type="text" placeholder="이메일 또는 카카오톡 ID 입력" required />
+              <button type="submit" class="btn accent full">무료 10문제 + 해설지 신청하기</button>
+            </form>
+            <p id="leadDone" class="lead-done hidden"></p>
+          </div>
+
+          <div class="result-actions">
+            <button id="btnRetry" class="btn ghost full">이 단원 다시 풀기</button>
+            <button id="btnOther" class="btn ghost full">다른 단원 진단하기</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 오른쪽(모바일은 하단): 실제 Qbank 조판 고퀄 문항 맛보기 -->
+      <aside class="col-preview">
+        <div class="preview-header">
+          <span class="preview-pill">📄 Qbank 실제 조판 문항 맛보기</span>
+          <span class="preview-meta" id="pvSourceMeta">통합과학 실전 변형</span>
+        </div>
+
+        <article class="exam-paper">
+          <div class="exam-top">
+            <span class="exam-tag" id="pvTag">Qbank 실제 조판</span>
+            <span class="exam-diff" id="pvDiff">실전 문항</span>
+          </div>
+
+          <div class="qbank-img-wrap">
+            <img id="pvImage" class="qbank-img" alt="Qbank 실제 조판 문항 미리보기" />
+          </div>
+
+          <div class="exam-lock">
+            <div class="lock-blur" aria-hidden="true">
+              <p><strong>[Qbank 정밀 해설 및 1초 함정 분석]</strong></p>
+              <p>혼합 전 수용액의 부피비와 최고 온도 변화를 비교해 중화점을 먼저 고정하고, 각 구간의 생성된 물 분자 수와 남은 이온의 액성을 판별합니다...</p>
+            </div>
+            <div class="lock-overlay">
+              <span class="lock-badge">🔒 무료 신청 시 즉시 잠금 해제</span>
+              <p class="lock-sub">Qbank 실전 변형 10문제 + 오답 함정 정밀 해설 PDF</p>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </div>
+
+    <footer class="foot">
+      <span>Powered by EDEN TotalScience Ontology</span>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
