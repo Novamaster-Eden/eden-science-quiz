@@ -34,5 +34,14 @@
     "source_page": 64,
     "width": 820,
     "height": 1188
+  },
+  "stellar-evolution": {
+    "image": "./public/qbank_previews/stellar-evolution.png",
+    "label": "Qbank 실제 조판 · 통합과학1 별의 탄생과 진화",
+    "problem_no": "실전 154번",
+    "source_pdf": "통합과학_생성문항_22.preview.pdf",
+    "source_page": 52,
+    "width": 820,
+    "height": 1098
   }
 }

@@ -48,5 +48,17 @@
     ],
     "size_kb": 8404.6,
     "source_pdf": "통합과학_생성문항_22.preview.pdf"
+  },
+  "stellar-evolution": {
+    "pdf": "./public/pdfs/stellar-evolution.pdf",
+    "title": "2028 통합과학1 · 별의 탄생과 진화 실전 변형 (Qbank)",
+    "pages": 3,
+    "source_pages": [
+      51,
+      53,
+      57
+    ],
+    "size_kb": 8406.9,
+    "source_pdf": "통합과학_생성문항_22.preview.pdf"
   }
 }
