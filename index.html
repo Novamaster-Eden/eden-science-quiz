@@ -77,9 +77,13 @@
             <p class="cta-desc">방금 틀린 함정 유형만 모은 변형 10문제 + 해설지 + 주간테스트를 바로 받아보세요.</p>
             <form id="leadForm" class="lead-form">
               <input id="leadContact" type="text" placeholder="이메일 또는 카카오톡 ID 입력" required />
-              <button type="submit" class="btn accent full">무료 10문제 + 해설지 신청하기</button>
+              <button type="submit" class="btn accent full">무료 Qbank 변형 PDF 즉시 받기</button>
             </form>
-            <p id="leadDone" class="lead-done hidden"></p>
+            <div id="downloadBox" class="download-box hidden">
+              <p id="leadDone" class="lead-done"></p>
+              <a id="btnDownloadPdf" class="btn primary full download-link" href="#" download>📥 Qbank 실전 변형 PDF 다운로드</a>
+              <a id="btnExtraCta" class="btn ghost full download-link hidden" href="#" target="_blank" rel="noopener"></a>
+            </div>
           </div>
 
           <div class="result-actions">
@@ -124,6 +128,7 @@
       <span>Powered by EDEN TotalScience Ontology</span>
     </footer>
   </main>
+  <script src="./config.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

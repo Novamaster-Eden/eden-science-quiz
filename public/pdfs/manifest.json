@@ -1,0 +1,52 @@
+{
+  "neutralization": {
+    "pdf": "./public/pdfs/neutralization.pdf",
+    "title": "2028 통합과학2 · 산·염기와 중화 반응 실전 변형 (Qbank)",
+    "pages": 4,
+    "source_pages": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "size_kb": 11210.0,
+    "source_pdf": "통합과학_생성문항_22.preview.pdf"
+  },
+  "bigbang": {
+    "pdf": "./public/pdfs/bigbang.pdf",
+    "title": "2028 통합과학1 · 빅뱅과 스펙트럼 실전 변형 (Qbank)",
+    "pages": 4,
+    "source_pages": [
+      50,
+      51,
+      58,
+      59
+    ],
+    "size_kb": 11212.8,
+    "source_pdf": "통합과학_생성문항_22.preview.pdf"
+  },
+  "earth-system": {
+    "pdf": "./public/pdfs/earth-system.pdf",
+    "title": "2028 통합과학1 · 지구 시스템과 판의 경계 실전 변형 (Qbank)",
+    "pages": 3,
+    "source_pages": [
+      63,
+      66,
+      69
+    ],
+    "size_kb": 8406.8,
+    "source_pdf": "통합과학_생성문항_22.preview.pdf"
+  },
+  "mechanics": {
+    "pdf": "./public/pdfs/mechanics.pdf",
+    "title": "2028 통합과학1 · 역학과 충격량·운동량 실전 변형 (Qbank)",
+    "pages": 3,
+    "source_pages": [
+      64,
+      65,
+      72
+    ],
+    "size_kb": 8404.6,
+    "source_pdf": "통합과학_생성문항_22.preview.pdf"
+  }
+}

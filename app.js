@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { units: {}, previews: {}, currentKey: "neutralization", idx: 0, score: 0, missed: [] };
+  const cfg = window.EDEN_CONFIG || {};
+  const state = { units: {}, previews: {}, pdfs: {}, currentKey: "neutralization", idx: 0, score: 0, missed: [] };
 
   function show(viewId) {
     ["viewIntro", "viewQuiz", "viewResult"].forEach((id) => {
@@ -16,6 +17,8 @@
     $("pvSourceMeta").textContent = `${pv.source_pdf} · p.${pv.source_page}`;
     $("pvImage").src = pv.image;
     $("pvImage").alt = `${pv.label} (${pv.problem_no})`;
+    const lockEl = document.querySelector(".exam-lock");
+    if (lockEl) lockEl.classList.remove("unlocked");
   }
 
   function renderTabs() {
@@ -103,7 +106,7 @@
     const box = $("missedSection");
     box.innerHTML = "";
     if (state.missed.length === 0) {
-      box.innerHTML = '<div class="missed-item" style="border-color:rgba(34,197,94,.4)"><div class="missed-id" style="color:#86efac">ALL CLEAR</div><p class="missed-right">틀린 오개념이 없습니다. 아래 무료 Qbank 변형 10문제로 실전 감각을 점검하세요.</p></div>';
+      box.innerHTML = '<div class="missed-item" style="border-color:rgba(34,197,94,.4)"><div class="missed-id" style="color:#86efac">ALL CLEAR</div><p class="missed-right">틀린 오개념이 없습니다. 아래 무료 Qbank 실전 변형 PDF로 1등급 굳히기에 도전하세요.</p></div>';
     } else {
       state.missed.forEach((m) => {
         const div = document.createElement("div");
@@ -114,19 +117,86 @@
     }
 
     $("ctaTitle").textContent = u.cta_title;
-    $("leadDone").classList.add("hidden");
+    $("leadForm").classList.remove("hidden");
+    $("downloadBox").classList.add("hidden");
     $("leadContact").value = "";
     show("viewResult");
   }
 
+  async function submitLead(e) {
+    e.preventDefault();
+    const contact = $("leadContact").value.trim();
+    if (!contact) return;
+
+    const u = state.units[state.currentKey];
+    const payload = {
+      unit: u.key,
+      dm_keyword: u.dm_keyword,
+      contact,
+      score: state.score,
+      missed: state.missed.map((m) => m.id),
+      ua: navigator.userAgent.slice(0, 120),
+      ts: new Date().toISOString(),
+    };
+
+    // 1. Local fallback log
+    const leads = JSON.parse(localStorage.getItem("eden_funnel_leads") || "[]");
+    leads.push(payload);
+    localStorage.setItem("eden_funnel_leads", JSON.stringify(leads));
+
+    // 2. Real Google Sheets Apps Script Webhook (if configured in config.js)
+    if (cfg.LEAD_WEBHOOK_URL) {
+      try {
+        await fetch(cfg.LEAD_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+      } catch (_) {
+        // Non-blocking: still unlock PDF so student UX never breaks
+      }
+    }
+
+    // 3. Unlock real Qbank unit PDF download immediately
+    const pdfInfo = state.pdfs[u.key];
+    const dlBtn = $("btnDownloadPdf");
+    if (pdfInfo && pdfInfo.pdf) {
+      dlBtn.href = pdfInfo.pdf;
+      dlBtn.setAttribute("download", `EDEN_Qbank_${u.dm_keyword}_실전변형.pdf`);
+      dlBtn.textContent = `📥 ${u.title} Qbank 실전 PDF 다운로드 (${pdfInfo.pages}쪽 · ${pdfInfo.size_kb}KB)`;
+      dlBtn.classList.remove("hidden");
+    } else {
+      dlBtn.classList.add("hidden");
+    }
+
+    const extraBtn = $("btnExtraCta");
+    if (cfg.EXTRA_CTA_URL) {
+      extraBtn.href = cfg.EXTRA_CTA_URL;
+      extraBtn.textContent = cfg.EXTRA_CTA_LABEL || "추가 자료 받기 →";
+      extraBtn.classList.remove("hidden");
+    } else {
+      extraBtn.classList.add("hidden");
+    }
+
+    const lockEl = document.querySelector(".exam-lock");
+    if (lockEl) lockEl.classList.add("unlocked");
+
+    $("leadDone").textContent = `✅ 접수 완료 (${contact})! 아래 버튼으로 Qbank 실제 조판 PDF를 바로 받으세요.`;
+    $("leadForm").classList.add("hidden");
+    $("downloadBox").classList.remove("hidden");
+  }
+
   async function init() {
-    const [unitsRes, prevRes] = await Promise.all([
+    const [unitsRes, prevRes, pdfRes] = await Promise.all([
       fetch("./data/units.json"),
       fetch("./public/qbank_previews/manifest.json"),
+      fetch("./public/pdfs/manifest.json"),
     ]);
     const unitsJson = await unitsRes.json();
     state.units = unitsJson.units || {};
     state.previews = prevRes.ok ? await prevRes.json() : {};
+    state.pdfs = pdfRes.ok ? await pdfRes.json() : {};
 
     const params = new URLSearchParams(window.location.search);
     const reqKey = params.get("unit") || "neutralization";
@@ -147,17 +217,7 @@
     };
     $("btnRetry").onclick = startQuiz;
     $("btnOther").onclick = () => show("viewIntro");
-    $("leadForm").onsubmit = (e) => {
-      e.preventDefault();
-      const contact = $("leadContact").value.trim();
-      if (!contact) return;
-      const u = state.units[state.currentKey];
-      const leads = JSON.parse(localStorage.getItem("eden_funnel_leads") || "[]");
-      leads.push({ unit: u.key, contact, score: state.score, ts: new Date().toISOString() });
-      localStorage.setItem("eden_funnel_leads", JSON.stringify(leads));
-      $("leadDone").textContent = `✅ 접수 완료 (${contact})! 실제 배포 시 외부 폼/카카오 채널/결제 링크를 연결하면 즉시 자동 발송됩니다.`;
-      $("leadDone").classList.remove("hidden");
-    };
+    $("leadForm").onsubmit = submitLead;
   }
 
   init().catch((err) => {
