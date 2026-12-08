@@ -11,11 +11,11 @@
   "bigbang": {
     "image": "./public/qbank_previews/bigbang.png",
     "label": "Qbank 실제 조판 · 통합과학1 빅뱅·스펙트럼",
-    "problem_no": "실전 153번",
+    "problem_no": "실전 150번",
     "source_pdf": "통합과학_생성문항_22.preview.pdf",
-    "source_page": 51,
+    "source_page": 50,
     "width": 820,
-    "height": 981
+    "height": 1079
   },
   "earth-system": {
     "image": "./public/qbank_previews/earth-system.png",
@@ -38,10 +38,10 @@
   "stellar-evolution": {
     "image": "./public/qbank_previews/stellar-evolution.png",
     "label": "Qbank 실제 조판 · 통합과학1 별의 탄생과 진화",
-    "problem_no": "실전 154번",
+    "problem_no": "실전 151번",
     "source_pdf": "통합과학_생성문항_22.preview.pdf",
-    "source_page": 52,
+    "source_page": 51,
     "width": 820,
-    "height": 1098
+    "height": 1168
   }
 }
